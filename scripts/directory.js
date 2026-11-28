@@ -100,6 +100,8 @@ async function showOverlay(id) {
     portfolio: data.records[index].fields.aboutmeLink, //about me link
     linkedin: data.records[index].fields.linkedinLink,
     github: data.records[index].fields.githubLink,
+    movie: data.records[index].fields.movie,//classmates movies. 
+    
   };
 
   // update information
@@ -107,6 +109,8 @@ async function showOverlay(id) {
   document.getElementById("overlayHeadline").textContent = info.headline;
   document.getElementById("profileSummary").textContent = info.summary;
   document.getElementById("studentPhoto").src = info.image;
+  //inserting movies name
+  document.getElementById("overlaymovie").textContent = "Favorite movie: " + info.movie;
 
   document.getElementById("overlayPortfolio").innerHTML =
     `<a href="${info.portfolio}" target="_blank" rel="noopener">Portfolio</a>`;
@@ -116,6 +120,7 @@ async function showOverlay(id) {
 
   document.getElementById("overlayGithub").innerHTML =
     `<a href="${info.github}" target="_blank" rel="noopener">Github</a>`;
+  
 
   // show overlay
   let overlay = document.getElementById("profileOverlay");
