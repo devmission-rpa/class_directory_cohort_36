@@ -101,6 +101,7 @@ async function showOverlay(id) {
     linkedin: data.records[index].fields.linkedinLink,
     github: data.records[index].fields.githubLink,
     movie: data.records[index].fields.movie,//classmates movies. 
+    movieImage: data.records[index].fields.movieImage[0].url,//the moviebanner 
     
   };
 
@@ -111,6 +112,8 @@ async function showOverlay(id) {
   document.getElementById("studentPhoto").src = info.image;
   //inserting movies name
   document.getElementById("overlaymovie").textContent = "Favorite movie: " + info.movie;
+ // Student movie banner
+document.getElementById("studentBanner").src = info.movieImage;
 
   document.getElementById("overlayPortfolio").innerHTML =
     `<a href="${info.portfolio}" target="_blank" rel="noopener">Portfolio</a>`;
