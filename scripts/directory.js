@@ -147,20 +147,58 @@ async function showOverlay(id) {
   console.log(index);
 
   let info = {
-    name: "NAME",
+    name: data.records[index].fields.fullName,
     headline: "ASPIRING WEB DEVELOPER",
-    summary:
-      "PLEASE ADD THE 2-3 SENTENCE SUMMARIES FROM THE GOOGLE FORM HERE PLEASE! IMPORT FROM AIRTABLE",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP90t0WvWK1s8RhWNxDCymIvO_9EWf29r_sz2B0Pq7-g&s=10",
-    portfolio: "https://google.com", //about me link
-    linkedin: "https://linkedin.com/in/",
-    github: "https://github.com/",
+    summary: data.records[index].fields.description,
+    image: data.records[index].fields.personalityHeadshot[0].url,
+    portfolio: data.records[index].fields.aboutmeLink, //about me link
+    linkedin: data.records[index].fields.linkedinLink,
+    github: data.records[index].fields.githubLink,
+    movie: data.records[index].fields.movie,//classmates movies.
+    song: data.records[index].fields.movieSong,
+    movieImage: data.records[index].fields.movieImage[0].url,//the moviebanner 
+    
   };
 
+  // update information
   document.getElementById("overlayName").textContent = info.name;
+  document.getElementById("overlayHeadline").textContent = info.headline;
   document.getElementById("profileSummary").textContent = info.summary;
-  document.getElementById("overlayPhoto").src = info.image;
+  document.getElementById("studentPhoto").src = info.image;
+  // song implementation
+  movieSong(info.song);
+  //inserting movies name
+  document.getElementById("overlaymovie").textContent = "Favorite movie: " + info.movie;
+ 
+// function to play the song
+function movieSong(link) {
+  const wrap = document.getElementById("movie-song-wrap");
+  const uri = getSpotifyUri(link);
+
+  if (!uri || !spotifyApi) {
+    wrap.style.display = "none";
+    return;
+  }
+  wrap.style.display = "block";
+
+  if (songPlayer) {
+    songPlayer.destroy();
+    songPlayer = null;
+  }
+  wrap.innerHTML = '<div id="movie-song-player"></div>';
+
+  spotifyApi.createController(
+    document.getElementById("movie-song-player"),
+    { width: "100%", height: 80, uri: uri },
+    (controller) => {
+      songPlayer = controller;
+      controller.play();
+    }
+  );
+}
+ 
+  // Student movie banner
+document.getElementById("studentBanner").src = info.movieImage;
 
   document.getElementById("overlayPortfolio").innerHTML =
     `<a href="${info.portfolio}" target="_blank" rel="noopener">Portfolio</a>`;
@@ -170,8 +208,10 @@ async function showOverlay(id) {
 
   document.getElementById("overlayGithub").innerHTML =
     `<a href="${info.github}" target="_blank" rel="noopener">Github</a>`;
+  
 
   // show overlay
+  let overlay = document.getElementById("profileOverlay");
   overlay.style.display = "flex";
 }
 

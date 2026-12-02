@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Dev/Mission | Our Story</title>
 
     <!-- Bootstrap Styling-->
@@ -18,61 +19,38 @@
 
   <body>
     <!-- Top-right menu -->
-    <div id="navigationToggle" class="position-fixed top-0 end-0 p-3" style="z-index: 1030">
+    <div class="dropdown position-absolute top-0 end-0 p-3 story-menu">
       <button
-        id="menuButton"
-        class="btn fs-2 border-0 text-white"
+        class="btn fs-2 border-0"
+        style="color: white"
         type="button"
-        data-bs-toggle="offcanvas"
-        data-bs-target="#navigationDrawer"
-        aria-controls="navigationDrawer"
+        id="menuButton"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
         aria-label="Open navigation menu"
       >
         <span aria-hidden="true">☰</span>
       </button>
+
+      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="menuButton">
+        <li>
+          <a class="dropdown-item" href="#"> Introduction </a>
+        </li>
+
+        <li>
+          <button
+            class="dropdown-item"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#missionStory"
+            aria-expanded="false"
+            aria-controls="missionStory"
+          >
+            Show / hide our story
+          </button>
+        </li>
+      </ul>
     </div>
-
-    <!-- navigation -->
-    <div
-      class="offcanvas offcanvas-end"
-      id="navigationDrawer"
-      tabindex="-1"
-      aria-labelledby="navigationDrawerTitle"
-    >
-      <div class="offcanvas-header">
-        <h2 class="offcanvas-title fs-5" id="navigationDrawerTitle">Navigation</h2>
-        <button
-          class="btn-close"
-          type="button"
-          data-bs-dismiss="offcanvas"
-          aria-label="Close navigation menu"
-        ></button>
-      </div>
-
-      <div class="offcanvas-body">
-        <ul class="list-unstyled">
-          <li>
-            <a class="dropdown-item" href="#" data-bs-dismiss="offcanvas">Introduction</a>
-          </li>
-          <li>
-            <button
-              class="dropdown-item"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#missionStory"
-              aria-expanded="false"
-              aria-controls="missionStory"
-            >
-              Show / hide our story
-            </button>
-          </li>
-          <li>
-            <a class="dropdown-item" href="#directory" data-bs-dismiss="offcanvas">Meet the class</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-
     <main class="intro-page">
       <!-- Decorative stage curtains -->
       <div class="curtain curtain-left" aria-hidden="true"></div>
@@ -115,7 +93,6 @@
             <span style="--delay: 320ms"></span>
             <span style="--delay: 400ms"></span>
           </div>
-
           <section class="row justify-content-center">
             <div class="col-12 col-lg-9">
               <div class="story-box p-4 p-md-5">
@@ -133,100 +110,16 @@
               </div>
             </div>
           </section>
-
-          <section class="about-dev-mission">
-            <h2>About Dev/Mission</h2>
-            <p>
-              Dev/Mission helps young adults in San Francisco take their first
-              steps toward careers in technology. Through its pre-apprenticeship,
-              participants build technical skills through hands-on projects and
-              explore career paths with guidance from staff and mentors.
-            </p>
-          </section>
         </div>
+
+        <!-- Introduction to the people behind Dev/Mission -->
       </div>
 
       <!-- Decorative stage light -->
       <div class="stage-light" aria-hidden="true"></div>
-
-      <section id="directory">
-        <header class="header">
-          <p class="small-title">THE CLASS ARCHIVE: Cohort #36</p>
-          <h2 class="h1">The People Behind It All</h2>
-          <div class="gold-line"></div>
-          <p class="header-description">
-            Our Cohort 36 is a collection of various people, all with differing
-            personalities, interests, and stories that make up our class.
-          </p>
-        </header>
-
-        <div class="container">
-          <!-- STUDENTS -->
-          <section class="directory-section">
-            <div class="section-heading">
-              <span>Part 1:</span>
-              <h3 class="h2">The Students</h3>
-            </div>
-            <div class="profile-grid" id="studentsGrid"></div>
-          </section>
-
-          <!-- STAFF -->
-          <section class="directory-section">
-            <div class="section-heading">
-              <span>Part 2:</span>
-              <h3 class="h2">The Staff</h3>
-            </div>
-            <div class="profile-grid" id="staffGrid"></div>
-          </section>
-        </div>
-      </section>
     </main>
-
-     <footer>
-          <p>THE CLASS ARCHIVE</p>
-          <span>AN EDITION OF OUR STORIES • 2026</span>
-        </footer>
-
-    <!-- PROFILE OVERLAY -->
-<div class="profile-overlay" id="profileOverlay"
-     onclick="if (event.target === this) hideOverlay();">
-  <div class="profile-window">
-    <a class="close" href="#" onclick="hideOverlay(); return false;" aria-label="Close">&times;</a>
-
-    <div class="profile-banner">
-      <img id="overlayMovieBanner" alt="">
-    </div>
-
-    <div class="profile-body">
-      <img id="studentIcon" class="profile-avatar" alt="">
-      <h2 id="overlayName"></h2>
-      <hr>
-      <p id="overlayHeadline"></p>
-      <p id="profileSummary"></p>
-
-      <div class="profile-links">
-        <a id="overlayPortfolio" class="profile-link" href="#" target="_blank" rel="noopener">
-          <img class="profile-link-icon" src="https://cdn-icons-png.flaticon.com/512/18158/18158682.png" alt="" />
-          Portfolio
-        </a>
-        <a id="overlayLinkedin" class="profile-link" href="#" target="_blank" rel="noopener">
-          <img class="profile-link-icon" src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="" />
-          LinkedIn
-        </a>
-        <a id="overlayGithub" class="profile-link" href="#" target="_blank" rel="noopener">
-          <img class="profile-link-icon" src="https://cdn-icons-png.flaticon.com/512/2111/2111432.png" alt="" />
-          GitHub
-        </a>
-      </div>
-    </div>
-  </div>
-</div>
 
     <!-- Bootstrap Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- our scripts -->
-    <script src="scripts/directory.js"></script>
-    </script>
   </body>
 </html>
