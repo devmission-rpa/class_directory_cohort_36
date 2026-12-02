@@ -3,7 +3,8 @@ let spotifyApi = null;
 let songPlayer = null;
 
 window.onSpotifyIframeApiReady = (api) => {
-    spotifyApi = api;
+  console.log("In window.");
+  spotifyApi = api;
 };
 
 // Reformats Spotify share link
@@ -20,6 +21,10 @@ function movieSong(link) {
   const uri = getSpotifyUri(link);
 
   // no song for this student, hide the player
+  console.log("Movie Song");
+  console.log(link);
+  console.log(uri);
+  console.log(spotifyApi);
   if (!uri || !spotifyApi) {
     wrap.style.display = "none";
     return;
@@ -44,29 +49,6 @@ function movieSong(link) {
     }
   );
 }
-
-function staffMovieSong(link) {
-  const wrap = document.getElementById("movie-song-wrap");
-  const uri = getSpotifyUri(link);
-
-  if (!uri || !spotifyApi) {
-    wrap.style.display = "none";
-    return;
-  }
-
-  wrap.style.display = "block";
-  wrap.innerHTML = '<div id="movie-song-player"></div>';
-
-  spotifyApi.createController(
-    document.getElementById("movie-song-player"),
-    { width: "100%", height: 80, uri: uri },
-    (controller) => {
-      songPlayer = controller;
-      controller.play();
-    }
-  );
-}
-
 
 // pause the song when the overlay closes
 function stopSong() {
@@ -170,7 +152,6 @@ async function showStudentOverlay(id) {
 
     const data = await response.json();
     let index = (id.match(/\d+/)[0]) - 1;
-    console.log(index);
     let info = {
         name: data.records[index].fields.fullName,
         summary: data.records[index].fields.description,
@@ -181,11 +162,14 @@ async function showStudentOverlay(id) {
         song: data.records[index].fields.movieSong,
         banner: data.records[index].fields.movieImage[0].url, 
     };
-
+    console.log(info.song);
     document.getElementById("overlayName").textContent = info.name;
     document.getElementById("profileSummary").textContent = info.summary;
     document.getElementById("overlayMovieBanner").src = info.banner;
     document.getElementById("studentIcon").src = info.image;
+    document.getElementById("overlayPortfolio").style.display = "flex";
+    document.getElementById("overlayLinkedin").style.display = "flex";
+    document.getElementById("overlayGithub").style.display = "flex";
     document.getElementById("overlayPortfolio").href = info.portfolio;
     document.getElementById("overlayLinkedin").href = info.linkedin;
     document.getElementById("overlayGithub").href = info.github;
@@ -215,7 +199,6 @@ async function showStaffOverlay(id) {
 
   const data = await response.json();
   let index = (id.match(/\d+/)[0]) - 1;
-  console.log(index);
   let info = {
     name: data.records[index].fields.fullName,
     role: data.records[index].fields.currentRole,
@@ -234,7 +217,7 @@ async function showStaffOverlay(id) {
   document.getElementById("overlayPortfolio").style.display = "none";
   document.getElementById("overlayLinkedin").style.display = "none";
   document.getElementById("overlayGithub").style.display = "none";
-  staffMovieSong(info.song);
+  movieSong(info.song);
 
   // show overlay
   let overlay = document.getElementById("profileOverlay");
