@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
   <head>
@@ -16,115 +15,223 @@
   </head>
 
   <body>
-
     <!-- Navigation -->
-    <nav class="navbar fixed-top" data-bs-theme="dark" style="padding: 0">
-      <div class="container-fluid" id="menuBar" style="padding-top: 0">
+    <!-- Top-right menu -->
+    <div
+      id="navigationToggle"
+      class="position-fixed top-0 end-0 p-3"
+      style="z-index: 1030"
+    >
+      <button
+        id="menuButton"
+        class="btn fs-2 border-0 text-white"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#navigationDrawer"
+        aria-controls="navigationDrawer"
+        aria-label="Open navigation menu"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
 
+    <div
+      class="offcanvas offcanvas-end"
+      id="navigationDrawer"
+      tabindex="-1"
+      aria-labelledby="navigationDrawerTitle"
+    >
+      <div class="offcanvas-header">
+        <!-- <h2 class="offcanvas-title fs-5" id="navigationDrawerTitle">Navigation</h2> -->
         <button
-          class="navbar-toggler ms-auto"
+          class="btn-close"
           type="button"
-          data-bs-toggle="offcanvas"
-          data-bs-target="#navbarDrawer"
-          aria-controls="navbarDrawer"
-          aria-label="Toggle navigation"
-          id="menuButton"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div
-          class="offcanvas offcanvas-end"
-          tabindex="-1"
-          id="navbarDrawer"
-          aria-labelledby="navbarDrawerLabel"
-        >
-          <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="navbarDrawerLabel">Pages</h5>
-
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="offcanvas"
-              aria-label="Close"
-            ></button>
-          </div>
-          <div class="offcanvas-body">
-            <ul class="navbar-nav">
-              <li class="nav-item">
-                <a class="nav-link" aria-current="page" href="index.html">Story</a>
-                <a class="nav-link" aria-current="page" href="index.html">Directory</a>
-                <a class="nav-link" aria-current="page" href="gallery.html">Gallery</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
+          data-bs-dismiss="offcanvas"
+          aria-label="Close navigation menu"
+        ></button>
       </div>
-    </nav>
+
+      <div class="offcanvas-body">
+        <!-- <ul class="list-unstyled">
+          <li>
+            <a class="dropdown-item" href="#" data-bs-dismiss="offcanvas">Introduction</a>
+          </li>
+          <li>
+            <button
+              class="dropdown-item"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#missionStory"
+              aria-expanded="false"
+              aria-controls="missionStory"
+            >
+              Show / hide our story
+            </button>
+          </li>
+          <li>
+            <a class="dropdown-item" href="#directory" data-bs-dismiss="offcanvas">Meet the class</a>
+          </li>
+        </ul> -->
+        <a class="navMainLink navLink" href="index.html">Home</a> <br />
+        <a class="navSubLink navLink" href="index.html#intro-page"
+          >Introduction</a
+        ><br />
+        <a class="navSubLink navLink" href="index.html#studentsGrid">Students</a
+        ><br />
+        <a class="navSubLink navLink" href="index.html#staffGrid">Staff</a
+        ><br />
+        <hr />
+        <a class="navMainLink navLink" href="gallery.html">Gallery</a><br />
+        <a class="navSubLink navLink" href="gallery.html#inClass"
+          >Inside the Classroom</a
+        ><br />
+        <a class="navSubLink navLink" href="gallery.html#outClass"
+          >Beyond the Classroom</a
+        ><br />
+        <a class="navSubLink navLink" href="gallery.html#teams">Teamwork</a
+        ><br />
+        <a class="navSubLink navLink" href="gallery.html#projects"
+          >Projects & Creations</a
+        ><br />
+        <hr />
+        <a
+          class="navMainLink navLink"
+          href="https://devmission.org/"
+          target="_blank"
+          >Learn More</a
+        >
+      </div>
+    </div>
 
     <!-- header -->
     <h1 class="text-center my-4">Gallery</h1>
 
     <!-- images -->
     <main class="container-fluid px-3 px-md-5">
-      
       <!-- Section 1 -->
-      <section class="gallery-section mb-5">
+      <section class="gallery-section mb-5" id="inClass">
         <h2 class="mb-3">In the Classroom</h2>
-        <div class="center row row-cols-3 row-cols-lg-4 g-2 g-md-2 g-lg-4 gallery-row">
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
+        <div
+          class="center row row-cols-3 row-cols-lg-4 g-2 g-md-2 g-lg-4 gallery-row"
+        >
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
         </div>
       </section>
 
       <!-- Section 2 -->
-      <section class="gallery-section mb-5">
+      <section class="gallery-section mb-5" id="outClass">
         <h2 class="mb-3">Beyond The Classroom</h2>
-        <div class="center row row-cols-3 row-cols-lg-4 g-2 g-md-2 g-lg-4 gallery-row">
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-
+        <div
+          class="center row row-cols-3 row-cols-lg-4 g-2 g-md-2 g-lg-4 gallery-row"
+        >
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
         </div>
       </section>
 
       <!-- Section 3 -->
-      <section class="gallery-section mb-5">
-        <h2 class="mb-3">Collaboration/Teamwork</h2>
-        <div class="center row row-cols-3 row-cols-lg-4 g-2 g-md-2 g-lg-4 gallery-row">
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
+      <section class="gallery-section mb-5" id="teams">
+        <h2 class="mb-3">Teamwork</h2>
+        <div
+          class="center row row-cols-3 row-cols-lg-4 g-2 g-md-2 g-lg-4 gallery-row"
+        >
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
         </div>
       </section>
 
       <!-- Section 4 -->
-      <section class="gallery-section mb-5">
+      <section class="gallery-section mb-5" id="projects">
         <h2 class="mb-3">Projects</h2>
-        <div class="center row row-cols-3 row-cols-lg-4 g-2 g-md-2 g-lg-4 gallery-row">
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-          <img class="galleryImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10" alt="Gallery image" />
-
+        <div
+          class="center row row-cols-3 row-cols-lg-4 g-2 g-md-2 g-lg-4 gallery-row"
+        >
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
+          <img
+            class="galleryImg"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZz88aISXBi25wJt6sqMIn-zhRBCzn8vfOH3YYcmK9Q&s=10"
+            alt="Gallery image"
+          />
         </div>
       </section>
-
     </main>
 
     <!-- Footer -->
-     <footer>
-          <p>THE CLASS ARCHIVE</p>
-          <span>AN EDITION OF OUR STORIES • 2026</span>
-        </footer>
+    <footer>
+      <p>THE CLASS ARCHIVE</p>
+      <span>AN EDITION OF OUR STORIES • 2026</span>
+    </footer>
 
     <!-- Bootstrap >< -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
   </body>
 </html>

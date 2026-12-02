@@ -21,6 +21,29 @@
   --muted: #a99a84;
 }
 
+body {
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
+  background: var(--background);
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  z-index: -1;
+  background: radial-gradient(
+    circle at 50% 0%,
+    #a7632e 0%,
+    #140e16 35vw,
+    transparent 50vw
+  );
+}
+
 /* nav bar */
 #menuBar {
   background: linear-gradient(rgba(167, 99, 46, 1), rgba(167, 99, 46, .3), rgba(167, 99, 46, 0));
@@ -62,4 +85,36 @@ footer span {
   letter-spacing: 3px;
   color: var(--gold);
   margin-top: 10px;
+}
+
+/* navigation */
+.navMainLink {
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-size: 2rem;
+  color: white;
+}
+
+.navSubLink {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  margin-left: 1.5rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.navMainLink, .navSubLink {
+  text-decoration: none;
+  padding-left: 2rem;
+}
+
+#navigationDrawer {
+  background-color: var(--accentColor);
+}
+
+.navMainLink:hover, .navSubLink:hover {
+  opacity: 0.5;
+  padding-left: 2.3rem;
+}
+
+#navigationDrawer hr {
+  border: 2px var(--gold) solid;
+  opacity: 100;
 }

@@ -5,12 +5,6 @@
 .intro-page {
   min-height: 100vh;
   color: #fff4e3;
-  background: radial-gradient(
-    ellipse at top,
-    #a7632e,
-    #140e16 30%,
-    #140e16 65%
-  );
 }
 
 .intro-page .story-button {
@@ -585,7 +579,7 @@ body {
   margin-bottom: 5.5rem;
   font-size: 2rem;
   margin-left: 35%;
-  margin-top: -5rem;
+  margin-top: -4.3rem;
 }
 
 .profile-links {
@@ -599,7 +593,7 @@ body {
   margin-top: -5rem;
 }
 
-/* wide cropped poster */
+/* image poster */
 .profile-banner {
   width: 100%;
   aspect-ratio: 5/3;
