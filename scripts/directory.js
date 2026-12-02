@@ -247,7 +247,8 @@ async function showStaffOverlay(id) {
     role: data.records[index].fields.currentRole,
     image: data.records[index].fields.personalityHeadshot[0].url,
     about: data.records[index].fields.about, //about me link
-    movie: data.records[index].fields.movie
+    movie: data.records[index].fields.movie,
+    movieImg: data.records[index].fields.movieImage[0].url, // movie image
   };
 
   // update information
@@ -260,6 +261,10 @@ async function showStaffOverlay(id) {
   // show overlay
   let overlay = document.getElementById("staffOverlay");
   overlay.style.display = "flex";
+
+
+    // Staff movie banner
+    document.getElementById("movieBanner").src = info.movieImg;
 }
 
 function hideStaffOverlay() {
