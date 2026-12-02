@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dev/Mission | Our Story</title>
+
+    <!-- Bootstrap Styling-->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/index.css" />
+  </head>
+
+  <body>
+    <!-- Top-right menu -->
+    <div id="navigationToggle" class="position-fixed top-0 end-0 p-3" style="z-index: 1030">
+      <button
+        id="menuButton"
+        class="btn fs-2 border-0 text-white"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#navigationDrawer"
+        aria-controls="navigationDrawer"
+        aria-label="Open navigation menu"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
+
+    <!-- navigation -->
+    <div
+      class="offcanvas offcanvas-end"
+      id="navigationDrawer"
+      tabindex="-1"
+      aria-labelledby="navigationDrawerTitle"
+    >
+      <div class="offcanvas-header">
+        <h2 class="offcanvas-title fs-5" id="navigationDrawerTitle">Navigation</h2>
+        <button
+          class="btn-close"
+          type="button"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close navigation menu"
+        ></button>
+      </div>
+
+      <div class="offcanvas-body">
+        <ul class="list-unstyled">
+          <li>
+            <a class="dropdown-item" href="#" data-bs-dismiss="offcanvas">Introduction</a>
+          </li>
+          <li>
+            <button
+              class="dropdown-item"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#missionStory"
+              aria-expanded="false"
+              aria-controls="missionStory"
+            >
+              Show / hide our story
+            </button>
+          </li>
+          <li>
+            <a class="dropdown-item" href="#directory" data-bs-dismiss="offcanvas">Meet the class</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <main class="intro-page">
+      <!-- Decorative stage curtains -->
+      <div class="curtain curtain-left" aria-hidden="true"></div>
+      <div class="curtain curtain-right" aria-hidden="true"></div>
+
+      <div class="container position-relative py-5">
+        <!-- Opening introduction -->
+        <section class="text-center intro-heading">
+          <p class="small-title">DEV/MISSION PRESENTS</p>
+
+          <h1 class="display-4">
+            Every Story Begins with a <span class="spark-word">Spark</span>
+          </h1>
+
+          <p class="intro-description mt-3">
+            Discover the people, passion, and possibilities behind Dev/Mission.
+          </p>
+
+          <button
+            class="btn story-button mt-3 px-4 py-2"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#missionStory"
+            aria-expanded="false"
+            aria-controls="missionStory"
+          >
+            <span aria-hidden="true">★</span>
+            Begin the Story
+            <span aria-hidden="true">↓</span>
+          </button>
+        </section>
+
+        <!-- Story Open: appears when the button is clicked -->
+        <div class="collapse" id="missionStory">
+          <div class="spark-trail" aria-hidden="true">
+            <span style="--delay: 0ms"></span>
+            <span style="--delay: 80ms"></span>
+            <span style="--delay: 160ms"></span>
+            <span style="--delay: 240ms"></span>
+            <span style="--delay: 320ms"></span>
+            <span style="--delay: 400ms"></span>
+          </div>
+
+          <section class="row justify-content-center">
+            <div class="col-12 col-lg-9">
+              <div class="story-box p-4 p-md-5">
+                <h2 class="text-center mb-4">The Dev/Mission Story</h2>
+                <p>
+                  Every journey starts with a spark of curiosity. At
+                  Dev/Mission, that spark brings us together to learn, create,
+                  and explore new possibilities in technology. Through our
+                  pre-apprenticeship, we are building technical skills, working
+                  on hands-on projects, and learning from staff and mentors who
+                  support our growth. Behind every project is a person with a
+                  unique story. Meet our trainees and the staff helping us take
+                  our next steps into tech.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="about-dev-mission">
+            <h2 class="center">About Dev/Mission</h2>
+            <p>
+              Dev/Mission helps young adults in San Francisco take their first
+              steps toward careers in technology. Through its pre-apprenticeship,
+              participants build technical skills through hands-on projects and
+              explore career paths with guidance from staff and mentors.
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <!-- Decorative stage light -->
+      <div class="stage-light" aria-hidden="true"></div>
+
+      <section id="directory">
+        <header class="header">
+          <p class="small-title">THE CLASS ARCHIVE: Cohort #36</p>
+          <h2 class="h1">The People Behind It All</h2>
+          <div class="gold-line"></div>
+          <p class="header-description">
+            Our Cohort 36 is a collection of various people, all with differing
+            personalities, interests, and stories that make up our class.
+          </p>
+        </header>
+
+        <div class="container">
+          <!-- STUDENTS -->
+          <section class="directory-section">
+            <div class="section-heading">
+              <span>Part 1:</span>
+              <h3 class="h2">The Students</h3>
+            </div>
+            <div class="profile-grid" id="studentsGrid"></div>
+          </section>
+
+          <!-- STAFF -->
+          <section class="directory-section">
+            <div class="section-heading">
+              <span>Part 2:</span>
+              <h3 class="h2">The Staff</h3>
+            </div>
+            <div class="profile-grid" id="staffGrid"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+     <footer>
+          <p>THE CLASS ARCHIVE</p>
+          <span>AN EDITION OF OUR STORIES • 2026</span>
+        </footer>
+
+    <!-- PROFILE OVERLAY -->
+<div class="profile-overlay" id="profileOverlay"
+     onclick="if (event.target === this) hideOverlay();">
+  <div class="profile-window">
+    <a class="close" href="#" onclick="hideOverlay(); return false;" aria-label="Close">&times;</a>
+
+    <div class="profile-banner">
+      <img id="overlayMovieBanner" alt="">
+    </div>
+
+    <div class="profile-body">
+      <img id="studentIcon" class="profile-avatar" alt="">
+      <h2 id="overlayName"></h2>
+      <div class="profile-links">
+        <a id="overlayPortfolio" class="profile-link" href="#" target="_blank" rel="noopener">
+          <img class="profile-link-icon" src="https://cdn-icons-png.flaticon.com/512/18158/18158682.png" alt="" />
+          Portfolio
+        </a>
+        <a id="overlayLinkedin" class="profile-link" href="#" target="_blank" rel="noopener">
+          <img class="profile-link-icon" src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="" />
+          LinkedIn
+        </a>
+        <a id="overlayGithub" class="profile-link" href="#" target="_blank" rel="noopener">
+          <img class="profile-link-icon" src="https://cdn-icons-png.flaticon.com/512/2111/2111432.png" alt="" />
+          GitHub
+        </a>
+      </div>
+      <hr>
+      <p id="overlayHeadline"></p>
+      <p id="profileSummary"></p>
+    </div>
+  </div>
+</div>
+
+    <!-- Bootstrap Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- our scripts -->
+    <script src="scripts/directory.js"></script>
+    </script>
+  </body>
+</html>
