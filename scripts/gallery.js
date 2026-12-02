@@ -11,7 +11,7 @@ async function getGalleryData() {
   );
 
   const data = await response.json();
-
+  console.log(data);
   // Fetching images 
   let pictureFrames = document.getElementsByClassName("gallery");
   let counter = 0;
