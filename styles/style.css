@@ -11,6 +11,14 @@
   --accentColor: #a6262d;
   --textColor: #fff4e3;
   --textColor2: #ff7865;
+  --background: #140e16;
+  --background-light: #211b1b;
+  --burgundy: #642c3b;
+  --burgundy-dark: #3d1c26;
+  --gold: #b49a69;
+  --gold-muted: #806d50;
+  --parchment: #e5d9c5;
+  --muted: #a99a84;
 }
 
 /* nav bar */
@@ -30,4 +38,28 @@
   margin-right: auto;
   align-self: center;
   text-align: center;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  background: var(--burgundy-dark);
+  border-top: 2px solid var(--gold-muted);
+  margin-top: 2rem;
+}
+
+footer p {
+  font-family: "Cinzel", serif;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: var(--parchment);
+}
+
+footer span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-top: 10px;
 }
