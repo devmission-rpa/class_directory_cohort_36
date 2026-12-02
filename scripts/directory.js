@@ -1,3 +1,57 @@
+//song
+// spotify player setup
+let spotifyApi = null;
+let songPlayer = null;
+
+// spotify calls this when its script finishes loading
+window.onSpotifyIframeApiReady = (api) => {
+  spotifyApi = api;
+};
+
+// turns a spotify share link into the format the player needs
+function getSpotifyUri(link) {
+  if (!link || !link.includes("open.spotify.com/")) return null;
+  const path = link.split("open.spotify.com/")[1].split("?")[0]; // "track/abc123"
+  const [type, id] = path.split("/");
+  return `spotify:${type}:${id}`;
+}
+
+//inserting movie song
+function movieSong(link) {
+  const wrap = document.getElementById("movie-song-wrap");
+  const uri = getSpotifyUri(link);
+
+  // no song for this student, hide the player
+  if (!uri || !spotifyApi) {
+    wrap.style.display = "none";
+    return;
+  }
+  wrap.style.display = "block";
+
+  // player already exists, just change the song
+  if (songPlayer) {
+    songPlayer.loadUri(uri);
+    songPlayer.play();
+    return;
+  }
+
+  // first time, create the player
+  const options = { width: "100%", height: 80, uri: uri };
+  spotifyApi.createController(
+    document.getElementById("movie-song-player"),
+    options,
+    (controller) => {
+      songPlayer = controller;
+      controller.play();
+    }
+  );
+}
+
+// pause the song when the overlay closes
+function stopSong() {
+  if (songPlayer) songPlayer.pause();
+}
+///////////////////////////////////
 async function getdata() {
   const response = await fetch(
     "https://api.airtable.com/v0/appv4wH8WT59Z9uXb/Cohort%20Responses",
@@ -100,7 +154,8 @@ async function showOverlay(id) {
     portfolio: data.records[index].fields.aboutmeLink, //about me link
     linkedin: data.records[index].fields.linkedinLink,
     github: data.records[index].fields.githubLink,
-    movie: data.records[index].fields.movie,//classmates movies. 
+    movie: data.records[index].fields.movie,//classmates movies.
+    song: data.records[index].fields.movieSong,
     movieImage: data.records[index].fields.movieImage[0].url,//the moviebanner 
     
   };
@@ -110,9 +165,39 @@ async function showOverlay(id) {
   document.getElementById("overlayHeadline").textContent = info.headline;
   document.getElementById("profileSummary").textContent = info.summary;
   document.getElementById("studentPhoto").src = info.image;
+  // song implementation
+  movieSong(info.song);
   //inserting movies name
   document.getElementById("overlaymovie").textContent = "Favorite movie: " + info.movie;
- // Student movie banner
+ 
+// function to play the song
+function movieSong(link) {
+  const wrap = document.getElementById("movie-song-wrap");
+  const uri = getSpotifyUri(link);
+
+  if (!uri || !spotifyApi) {
+    wrap.style.display = "none";
+    return;
+  }
+  wrap.style.display = "block";
+
+  if (songPlayer) {
+    songPlayer.destroy();
+    songPlayer = null;
+  }
+  wrap.innerHTML = '<div id="movie-song-player"></div>';
+
+  spotifyApi.createController(
+    document.getElementById("movie-song-player"),
+    { width: "100%", height: 80, uri: uri },
+    (controller) => {
+      songPlayer = controller;
+      controller.play();
+    }
+  );
+}
+ 
+  // Student movie banner
 document.getElementById("studentBanner").src = info.movieImage;
 
   document.getElementById("overlayPortfolio").innerHTML =
@@ -133,6 +218,7 @@ document.getElementById("studentBanner").src = info.movieImage;
 function hideOverlay() {
   let overlay = document.getElementById("profileOverlay");
   overlay.style.display = "none";
+  stopSong(); // pause the song when the overlay closess
 }
 
 async function showStaffOverlay(id) {
