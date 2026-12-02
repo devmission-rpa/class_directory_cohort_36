@@ -47,6 +47,36 @@ function movieSong(link) {
   );
 }
 
+
+function staffMovieSong(link) {
+  const wrap = document.getElementById("staff-song-wrap");
+  const uri = getSpotifyUri(link);
+
+  if (!uri || !spotifyApi) {
+    wrap.style.display = "none";
+    return;
+  }
+
+  wrap.style.display = "block";
+  wrap.innerHTML = '<div id="staff-song-player"></div>';
+
+  spotifyApi.createController(
+    document.getElementById("staff-song-player"),
+    { width: "100%", height: 80, uri: uri },
+    (controller) => {
+      songPlayer = controller;
+      controller.play();
+    }
+  );
+}
+
+
+
+
+
+
+
+
 // pause the song when the overlay closes
 function stopSong() {
   if (songPlayer) songPlayer.pause();
@@ -221,6 +251,10 @@ function hideOverlay() {
   stopSong(); // pause the song when the overlay closess
 }
 
+
+
+
+
 async function showStaffOverlay(id) {
   let response;
 
@@ -249,6 +283,7 @@ async function showStaffOverlay(id) {
     about: data.records[index].fields.about, //about me link
     movie: data.records[index].fields.movie,
     movieImg: data.records[index].fields.movieImage[0].url, // movie image
+    song: data.records[index].fields.movieSong// staff song variable
   };
 
   // update information
@@ -256,6 +291,11 @@ async function showStaffOverlay(id) {
   document.getElementById("staffHeadline").textContent = info.role;
   document.getElementById("staffSummary").textContent = info.about;
   document.getElementById("staffPhoto").src = info.image;
+
+  // Staff Spotify song implmentation 
+
+  staffMovieSong(info.song);
+
   document.getElementById("staffMovie").innerHTML = "Favorite movie: " + info.movie;
 
   // show overlay
@@ -263,11 +303,14 @@ async function showStaffOverlay(id) {
   overlay.style.display = "flex";
 
 
-    // Staff movie banner
+   // Staff movie banner
     document.getElementById("movieBanner").src = info.movieImg;
 }
 
 function hideStaffOverlay() {
   let overlay = document.getElementById("staffOverlay");
   overlay.style.display = "none";
+  //music to pause
+  stopSong();
+
 }

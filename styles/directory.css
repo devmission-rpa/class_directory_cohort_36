@@ -384,6 +384,11 @@ footer span {
 }
 
 
+#staff-song-wrap{
+  padding-top: 10px;
+}
+
+
 /* RESPONSIVE DESIGN */
 
 @media (max-width: 1000px) {
