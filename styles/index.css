@@ -242,7 +242,6 @@ body {
   margin-top: 8px;
   color: var(--parchment);
 }
-
 .section-heading p {
   font-family: "Cormorant Garamond", serif;
   font-size: 19px;
@@ -446,12 +445,6 @@ body {
   border: 5px solid var(--gold-muted);
 }
 
-/* wide cropped poster */
-.profile-banner {
-  height: 140px;
-  background: #302824;
-  overflow: hidden;
-}
 .profile-banner img {
   display: block;
   width: 100%;
@@ -462,18 +455,6 @@ body {
 
 .profile-body {
   padding: 0 24px 24px;
-}
-
-.profile-avatar {
-  display: block;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #5a4a40;
-  border: 5px solid #e5d9c5;
-  margin-top: -42px;
-  position: relative;
 }
 
 .profile-body h2 {
@@ -497,14 +478,6 @@ body {
   line-height: 1.4;
   color: #594438;
   margin: 10px 0 12px;
-}
-
-.profile-links {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  justify-content: space-around;
-  margin-top: 2rem;
 }
 
 .profile-link {
@@ -605,4 +578,46 @@ body {
   .profile-details {
     padding: 30px 25px;
   }
+}
+
+/* overlay 2 */
+#overlayName {
+  margin-bottom: 5.5rem;
+  font-size: 2rem;
+  margin-left: 35%;
+  margin-top: -5rem;
+}
+
+.profile-links {
+  display: flex;
+  flex-direction: row;
+  width: 70%;
+  justify-content: space-around;
+  margin-top: 1rem;
+  margin-left: 30%;
+  margin-bottom: 1.5rem;
+  margin-top: -5rem;
+}
+
+/* wide cropped poster */
+.profile-banner {
+  width: 100%;
+  aspect-ratio: 5/3;
+  background: #302824;
+  overflow: hidden;
+  object-position: center;
+}
+
+.profile-avatar {
+  display: block;
+  aspect-ratio: 1/1;
+  width: 30%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #5a4a40;
+  border: 5px solid #e5d9c5;
+  margin-top: -42px;
+  position: relative;
+  overflow: hidden;
+  object-position: center;
 }
