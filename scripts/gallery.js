@@ -14,25 +14,28 @@ async function getGalleryData() {
   console.log(data);
   // Fetching images 
   let catContainer = document.querySelectorAll(".title");
-  let rowOne = document.getElementsByClassName("inClass");
-  let rowTwo = document.getElementsByClassName("outClass");
-  let rowThree = document.getElementsByClassName("teams");
-  let rowFour = document.getElementsByClassName("projects");
+  let rowOne = document.querySelectorAll(".inClass");
+  let rowTwo = document.querySelectorAll(".outClass");
+  let rowThree = document.querySelectorAll(".teams");
+  let rowFour = document.querySelectorAll(".projects");
   let counter = 0;
 
   data.records.forEach((rec) => {
-    console.log(rec.fields.Name);
-    console.log(catContainer)
-    catContainer[counter].textContent = `${rec.fields.Name}`;
-    // rec.fields.forEach((tmp) => {
 
+    console.log(data.records)
+    rowOne[counter].src = `${rec.fields.inClassroom[0].url}`;
+    rowTwo[counter].src = `${rec.fields.outClassroom[0].url}`;
+    rowThree[counter].src = `${rec.fields.teamwork[0].url}`;
+    rowFour[counter].src = `${rec.fields.projects[0].url}`;
+    counter++;
+
+    // rec.fields.forEach((tmp) => {
+    //   if (rec.fields.Name == 'Teamwork') {
+    //     rowThree[counter2].src = `${tmp}`;
+    //   }
     // })
 
-    // rowOne[counter].src = `${rec.fields.filterByFormula={Name}='In The Classroom'[0].url}`;
-    // rowTwo[counter].src = `${rec.fields.filterByFormula={Name}='Out The Classroom'[0].url}`;
-    // rowThree[counter].src = `${rec.fields.filterByFormula={Name}='Teamwork'[0].url}`;
-    // rowFour[counter].src = `${rec.fields.filterByFormula={Name}='Projects'[0].url}`;
-    counter++;
+    
   });
 }
 
