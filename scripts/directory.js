@@ -3,7 +3,6 @@ let spotifyApi = null;
 let songPlayer = null;
 
 window.onSpotifyIframeApiReady = (api) => {
-  console.log("In window.");
   spotifyApi = api;
 };
 
@@ -21,10 +20,6 @@ function movieSong(link) {
   const uri = getSpotifyUri(link);
 
   // no song for this student, hide the player
-  console.log("Movie Song");
-  console.log(link);
-  console.log(uri);
-  console.log(spotifyApi);
   if (!uri || !spotifyApi) {
     wrap.style.display = "none";
     return;
@@ -162,7 +157,6 @@ async function showStudentOverlay(id) {
         song: data.records[index].fields.movieSong,
         banner: data.records[index].fields.movieImage[0].url, 
     };
-    console.log(info.song);
     document.getElementById("overlayName").textContent = info.name;
     document.getElementById("profileSummary").textContent = info.summary;
     document.getElementById("overlayMovieBanner").src = info.banner;
@@ -170,6 +164,7 @@ async function showStudentOverlay(id) {
     document.getElementById("overlayPortfolio").style.display = "flex";
     document.getElementById("overlayLinkedin").style.display = "flex";
     document.getElementById("overlayGithub").style.display = "flex";
+    document.getElementById("overlayHeadline").style.display = "none";
     document.getElementById("overlayPortfolio").href = info.portfolio;
     document.getElementById("overlayLinkedin").href = info.linkedin;
     document.getElementById("overlayGithub").href = info.github;
