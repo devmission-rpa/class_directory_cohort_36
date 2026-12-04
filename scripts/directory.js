@@ -92,7 +92,7 @@ getStudentData();
 // ------------------------------------- Staff Cards -----------------------------------------
 async function getStaffData() {
   const response = await fetch(
-    "https://api.airtable.com/v0/appv4wH8WT59Z9uXb/Staff%20Responses",
+    "https://api.airtable.com/v0/appv4wH8WT59Z9uXb/Staff%20Responses?sort%5B0%5D%5Bfield%5D=fullName&sort%5B0%5D%5Bdirection%5D=asc",
     {
       method: "GET",
       headers: {
@@ -101,7 +101,7 @@ async function getStaffData() {
     },
   );
 
-  const data = await response.json();
+  let data = await response.json();
   let staffGrid = document.getElementById("staffGrid");
   staffGrid.innerHTML = "";
   let index = 1;
@@ -180,7 +180,7 @@ async function showStaffOverlay(id) {
 
   if (id.search("staff") != -1) {
     response = await fetch(
-      "https://api.airtable.com/v0/appv4wH8WT59Z9uXb/Staff%20Responses",
+      "https://api.airtable.com/v0/appv4wH8WT59Z9uXb/Staff%20Responses?sort%5B0%5D%5Bfield%5D=fullName&sort%5B0%5D%5Bdirection%5D=asc",
       {
         method: "GET",
         headers: {
